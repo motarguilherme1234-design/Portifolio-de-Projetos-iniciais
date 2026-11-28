@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Caderno de Tarefas</title>
+    
+    <!-- Ícone acoplado diretamente no HTML via SVG Data URI -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='12' y='6' width='38' height='52' rx='5' fill='%23fdfbf7' stroke='%231e293b' stroke-width='3'/%3E%3Crect x='12' y='6' width='9' height='52' rx='2' fill='%23bae6fd' stroke='%231e293b' stroke-width='3'/%3E%3Cpath d='M8 14h7M8 23h7M8 32h7M8 41h7M8 50h7' stroke='%231e293b' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M26 18h18M26 26h18M26 34h12' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M26 44l4 4 8-9' fill='none' stroke='%2316a34a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg transform='rotate(-35 48 36)'%3E%3Crect x='44' y='18' width='8' height='28' rx='1' fill='%23facc15' stroke='%231e293b' stroke-width='2.5'/%3E%3Crect x='44' y='14' width='8' height='5' rx='1' fill='%23f87171' stroke='%231e293b' stroke-width='2.5'/%3E%3Cpolygon points='44,46 52,46 48,54' fill='%23fde68a' stroke='%231e293b' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="caderno">
+        <!-- Furos da espiral do caderno -->
+        <div class="espiral">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+        </div>
+
+        <header class="header">
+            <h1>Lista de Tarefas</h1>
+            <p id="contador-tarefas" class="subtitulo">0 pendentes</p>
+        </header>
+        
+        <!-- Formulário em blocos na mesma linha -->
+        <form id="form-tarefa" class="input-group" novalidate>
+            <!-- Bloco 1: Seleção de tipo -->
+            <select id="tipo-repeticao" class="bloco-select" title="Frequência da tarefa">
+                <option value="unica">1 vez</option>
+                <option value="varias">Várias vezes</option>
+            </select>
+
+            <!-- Bloco 2: Quadrado numérico (só aparece se escolher "Várias vezes") -->
+            <input 
+                type="number" 
+                id="input-quantidade" 
+                class="bloco-numero oculto" 
+                placeholder="Qtd" 
+                min="2" 
+                max="999"
+                title="Digite de 2 até 999 repetições"
+            >
+
+            <!-- Bloco 3: Quadrado de escrita (apenas letras e símbolos) -->
+            <input 
+                type="text" 
+                id="input-tarefa" 
+                class="bloco-texto" 
+                placeholder="O que vai fazer? (só letras)" 
+                autocomplete="off"
+            >
+
+            <button type="submit" title="Anotar tarefa">Salvar</button>
+        </form>
+        <small id="mensagem-erro" class="erro-validacao"></small>
+
+        <ul id="lista-tarefas">
+            <!-- As tarefas entram aqui via JS -->
+        </ul>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

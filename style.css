@@ -1,0 +1,385 @@
+:root {
+    --mesa-bg: #2c2520;
+    --papel-bg: #fdfbf7;
+    --linha-pauta: #c5d9ed;
+    --margem-vermelha: #e07a7a;
+    --tinta-caneta: #1e293b;
+    --tinta-riscada: #94a3b8;
+    --caneta-vermelha: #dc2626;
+    --azul-caneta: #2563eb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Patrick Hand', cursive;
+}
+
+body {
+    background-color: var(--mesa-bg);
+    background-image: radial-gradient(#3d332c 1px, transparent 1px);
+    background-size: 20px 20px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 50px 16px;
+}
+
+.caderno {
+    position: relative;
+    background-color: var(--papel-bg);
+    background-image: repeating-linear-gradient(
+        transparent,
+        transparent 35px,
+        var(--linha-pauta) 36px
+    );
+    background-position: 0 116px;
+    width: 100%;
+    max-width: 560px;
+    min-height: 580px;
+    padding: 35px 28px 40px 62px;
+    border-radius: 4px 12px 12px 4px;
+    box-shadow: 
+        0 1px 1px rgba(0,0,0,0.15),
+        0 10px 0 -5px #f4f1ea,
+        0 10px 1px -4px rgba(0,0,0,0.15),
+        0 20px 0 -10px #eae6dc,
+        0 20px 1px -9px rgba(0,0,0,0.15),
+        0 25px 35px rgba(0,0,0,0.5);
+}
+
+.caderno::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 46px;
+    width: 2px;
+    background-color: var(--margem-vermelha);
+}
+
+.espiral {
+    position: absolute;
+    top: 12px;
+    left: 58px;
+    right: 28px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.espiral span {
+    width: 14px;
+    height: 14px;
+    background-color: var(--mesa-bg);
+    border-radius: 50%;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.6);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 18px;
+    padding-top: 8px;
+    border-bottom: 2px solid var(--tinta-caneta);
+}
+
+h1 {
+    font-size: 2.2rem;
+    color: var(--tinta-caneta);
+    letter-spacing: 0.5px;
+}
+
+.subtitulo {
+    font-size: 1.2rem;
+    color: var(--caneta-vermelha);
+    font-weight: bold;
+}
+
+/* Linha de entrada dividida em blocos */
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    height: 38px;
+}
+
+/* Bloco 1: Seletor 1x / Várias */
+.bloco-select {
+    height: 36px;
+    padding: 0 8px;
+    border: 2px solid var(--tinta-caneta);
+    border-radius: 6px;
+    background-color: #f8fafc;
+    color: var(--tinta-caneta);
+    font-size: 1.15rem;
+    cursor: pointer;
+    outline: none;
+    flex-shrink: 0;
+}
+
+.bloco-select:focus {
+    border-color: var(--azul-caneta);
+}
+
+/* Bloco 2: Quadrado de números (até 999) */
+.bloco-numero {
+    width: 64px;
+    height: 36px;
+    text-align: center;
+    border: 2px solid var(--azul-caneta);
+    border-radius: 6px;
+    background-color: rgba(37, 99, 235, 0.06);
+    color: var(--azul-caneta);
+    font-size: 1.25rem;
+    font-weight: bold;
+    outline: none;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+/* Remove setinhas padrão feias do input number */
+.bloco-numero::-webkit-inner-spin-button,
+.bloco-numero::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.oculto {
+    display: none;
+}
+
+/* Bloco 3: Quadrado de texto (só letras/símbolos) */
+.bloco-texto {
+    flex: 1;
+    min-width: 120px;
+    height: 36px;
+    border: 2px solid var(--tinta-caneta);
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.7);
+    font-size: 1.25rem;
+    color: var(--tinta-caneta);
+    padding: 0 10px;
+    outline: none;
+}
+
+.bloco-texto::placeholder,
+.bloco-numero::placeholder {
+    color: #94a3b8;
+    font-weight: normal;
+}
+
+.bloco-texto:focus,
+.bloco-numero:focus {
+    border-color: var(--azul-caneta);
+    background-color: #fff;
+}
+
+button[type="submit"] {
+    height: 36px;
+    background-color: var(--azul-caneta);
+    color: #fff;
+    border: none;
+    padding: 0 14px;
+    border-radius: 6px;
+    font-size: 1.15rem;
+    cursor: pointer;
+    box-shadow: 2px 2px 0px #1e3a8a;
+    transition: transform 0.1s;
+    flex-shrink: 0;
+}
+
+button[type="submit"]:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+}
+
+/* Mensagem de validação */
+.erro-validacao {
+    display: block;
+    color: var(--caneta-vermelha);
+    font-size: 1.05rem;
+    min-height: 22px;
+    margin-top: -12px;
+    margin-bottom: 10px;
+    padding-left: 4px;
+}
+
+@keyframes tremer {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+}
+
+.campo-erro {
+    border-color: var(--caneta-vermelha) !important;
+    animation: tremer 0.25s ease;
+}
+
+/* Lista e Itens */
+ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+}
+
+li {
+    position: relative;
+    overflow: hidden;
+    min-height: 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2px 4px;
+    transition: background 0.2s;
+}
+
+li:hover {
+    background-color: rgba(197, 217, 237, 0.2);
+}
+
+li::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    height: 3px;
+    width: 0%;
+    background: repeating-linear-gradient(
+        90deg,
+        #475569 0px,
+        #334155 6px,
+        #64748b 12px
+    );
+    border-radius: 2px;
+    transform: translateY(-50%) rotate(-0.6deg);
+    pointer-events: none;
+}
+
+li.excluindo {
+    animation: apagarFolha 0.45s ease forwards;
+    pointer-events: none;
+}
+
+li.excluindo::after {
+    animation: rabiscoLapis 0.3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes rabiscoLapis {
+    0% { width: 0%; opacity: 0.9; }
+    100% { width: 100%; opacity: 1; }
+}
+
+@keyframes apagarFolha {
+    0% { opacity: 1; transform: translateX(0); }
+    60% { opacity: 1; transform: translateX(0); }
+    100% { opacity: 0; transform: translateX(12px); }
+}
+
+.tarefa-conteudo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkbox-custom {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--tinta-caneta);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transform: rotate(-2deg);
+}
+
+.checkbox-custom::after {
+    content: '✔';
+    color: #16a34a;
+    font-size: 1.2rem;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.15s ease;
+}
+
+/* Etiqueta numérica da repetição na linha do caderno */
+.badge-qtd {
+    background-color: rgba(37, 99, 235, 0.12);
+    color: var(--azul-caneta);
+    border: 1.5px solid var(--azul-caneta);
+    border-radius: 4px;
+    padding: 0 6px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    line-height: 22px;
+    flex-shrink: 0;
+}
+
+li.concluida .badge-qtd {
+    opacity: 0.5;
+    text-decoration: line-through;
+}
+
+li span.texto-tarefa {
+    font-size: 1.35rem;
+    color: var(--tinta-caneta);
+    line-height: 36px;
+    word-break: break-word;
+}
+
+li.concluida .checkbox-custom {
+    border-color: #16a34a;
+}
+
+li.concluida .checkbox-custom::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
+li.concluida span.texto-tarefa {
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--caneta-vermelha);
+    color: var(--tinta-riscada);
+}
+
+.btn-remover {
+    background: transparent;
+    border: none;
+    color: var(--caneta-vermelha);
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 0 8px;
+    opacity: 0.6;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.btn-remover:hover {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+.vazio {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 1.3rem;
+    margin-top: 36px;
+}
+
+/* Animação rápida quando o contador diminui 1 unidade */
+@keyframes pulsoContador {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.25); background-color: rgba(37, 99, 235, 0.25); }
+    100% { transform: scale(1); }
+}
+
+.pulso {
+    animation: pulsoContador 0.2s ease;
+}
